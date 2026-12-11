@@ -5,7 +5,7 @@ Technical Design Document
 
 
 
-**WaitWhere – Technical Design Document (TDD)**
+WaitWhere – Technical Design Document (TDD)
 
 **1. Project Overview**
 
