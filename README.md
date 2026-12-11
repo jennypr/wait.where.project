@@ -63,39 +63,40 @@ The user would have 35 minutes to spend at that location.
 
 **8. Pseudocode**
 
+I would use a while loop to check the user input and a for loop to go through the list of places. The if statements decide which places should be skipped. Only the places that pass the checks receive a TimeFit score.
+
 START
+INPUT current location, next destination
+INPUT available time, budget, indoor preference
 
-INPUT location, destination
-INPUT time, budget, preferences
-SET bestScore = -1
-
-WHILE time <= 0 OR budget < 0
-INPUT time, budget
+WHILE available time <= 0 OR budget < 0
+    DISPLAY "Enter valid information"
+    INPUT available time, budget
 END WHILE
 
-FOR each place
-CALCULATE usableTime
-CALCULATE detour
+SET search start time = current time
+SET safety buffer = 5 minutes
+SET minimum usable time = 10 minutes
+SET maximum detour = 10 minutes
+GET direct walking time and nearby locations
 
-IF place meets requirements
-CALCULATE timeFit
-
-IF timeFit > bestScore
-bestScore = timeFit
-bestPlace = place
-END IF
-END IF
+FOR EACH location
+    CALCULATE usable time and detour
+    IF location is closed or not public
+        SKIP location
+    ELSE IF cost exceeds budget
+        SKIP location
+    ELSE IF purchase is required
+        SKIP location
+    ELSE IF indoor preference is not met
+        SKIP location
+    ELSE IF usable time < 10 OR detour > 10
+        SKIP location
+    ELSE
+        CALCULATE TimeFit score
+        SAVE location
+    END IF
 END FOR
-
-IF bestScore >= 0
-DISPLAY bestPlace, bestScore
-DISPLAY departure time
-
-ELSE
-DISPLAY "No suitable place"
-END IF
-
-END
 
 **9. Connection to C++**
 
