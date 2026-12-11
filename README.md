@@ -63,39 +63,39 @@ The user would have 35 minutes to spend at that location.
 
 **8. Pseudocode**
 
-    START
+START
 
-    INPUT location, destination
-    INPUT time, budget, preferences
-    SET bestScore = -1
+INPUT location, destination
+INPUT time, budget, preferences
+SET bestScore = -1
 
-    WHILE time <= 0 OR budget < 0
-        INPUT time, budget
-    END WHILE
+WHILE time <= 0 OR budget < 0
+INPUT time, budget
+END WHILE
 
-    FOR each place
-        CALCULATE usableTime
-        CALCULATE detour
+FOR each place
+CALCULATE usableTime
+CALCULATE detour
 
-        IF place meets requirements
-            CALCULATE timeFit
+IF place meets requirements
+CALCULATE timeFit
 
-            IF timeFit > bestScore
-                bestScore = timeFit
-                bestPlace = place
-            END IF
+IF timeFit > bestScore
+bestScore = timeFit
+bestPlace = place
+END IF
+END IF
+END FOR
 
-        END IF
-    END FOR
+IF bestScore >= 0
+DISPLAY bestPlace, bestScore
+DISPLAY departure time
 
-    IF bestScore >= 0
-        DISPLAY bestPlace, bestScore
-        DISPLAY departure time
-    ELSE
-        DISPLAY "No suitable place"
-    END IF
+ELSE
+DISPLAY "No suitable place"
+END IF
 
-    END
+END
 
 **9. Connection to C++**
 
