@@ -1,9 +1,4 @@
 # wait.where.project
-A location-based waiting planner for New York City using TimeFit.
-
-Technical Design Document
-
-
 
 WaitWhere – Technical Design Document (TDD)
 
